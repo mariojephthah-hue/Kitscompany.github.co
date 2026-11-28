@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -110 220 220" width="220" height="220" role="img" aria-label="KITS logo">
+  <g fill="none">
+    <circle r="80" stroke="#8CC63F" stroke-width="20" stroke-dasharray="156.34 346.31" transform="rotate(-101)"/>
+    <circle r="80" stroke="#0E9A4A" stroke-width="20" stroke-dasharray="156.34 346.31" transform="rotate(19)"/>
+    <circle r="80" stroke="#0B5AA7" stroke-width="20" stroke-dasharray="156.34 346.31" transform="rotate(139)"/>
+    <circle r="98" stroke="#8CC63F" stroke-width="16" stroke-dasharray="26 25.31 26 25.31 26 25.31 26 435.82" transform="rotate(-97.6)"/>
+    <circle r="98" stroke="#0E9A4A" stroke-width="16" stroke-dasharray="26 25.31 26 25.31 26 25.31 26 435.82" transform="rotate(22.4)"/>
+    <circle r="98" stroke="#0B5AA7" stroke-width="16" stroke-dasharray="26 25.31 26 25.31 26 25.31 26 435.82" transform="rotate(142.4)"/>
+  </g>
+  <circle r="70" fill="#fff"/>
+  <g transform="rotate(-45) scale(.92)" fill="#0B2A4A">
+    <rect x="-34" y="-6.5" width="68" height="13" rx="6.5"/>
+    <circle cx="-40" r="19"/>
+    <rect x="-62" y="-7.5" width="26" height="15" fill="#fff"/>
+    <circle cx="40" r="16"/>
+    <polygon transform="translate(40,0) rotate(45)" points="1.5,-13.6 1.5,-3 10.6,-3 -1.5,13.6 -1.5,3 -10.6,3" fill="#8CC63F"/>
+  </g>
+</svg>

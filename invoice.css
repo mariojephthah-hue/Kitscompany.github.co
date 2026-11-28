@@ -1,0 +1,249 @@
+/* ==========================================================
+   KITS invoice page - invoice.css
+   To change the main colour, edit --brand below.
+   ========================================================== */
+
+:root {
+  --brand: #a70b0bd7;
+  --ink: #111;
+  --grey: #4A5B6C;
+  --tint: #E6EDF7;
+  --right-col: 232px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--tint);
+}
+
+p, h1 { margin: 0; }
+
+/* ---------- Toolbar (screen only) ---------- */
+.toolbar {
+  max-width: 794px;
+  margin: 24px auto 16px;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.toolbar button {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 18px;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand);
+  cursor: pointer;
+}
+.toolbar button.primary { background: var(--brand); color: #fff; }
+.hint { font-size: 12px; color: var(--grey); }
+
+/* ---------- The invoice sheet (A4) ---------- */
+.sheet-wrap { overflow-x: auto; padding: 0 16px 40px; }
+
+.sheet {
+  width: 794px;
+  min-height: 1123px;
+  margin: 0 auto;
+  padding: 56px 40px 0;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(11, 42, 74, .18);
+  display: flex;
+  flex-direction: column;
+}
+
+.inset { padding-left: 13px; padding-right: 13px; }
+
+/* ---------- Top: business and title ---------- */
+.top { display: flex; justify-content: space-between; align-items: flex-start; }
+
+.biz img { display: block; margin-bottom: 10px; }
+.biz-name { font-size: 20px; line-height: 1.2; font-weight: 700; }
+.biz-name span, .biz-name strong { display: block; }
+.biz-name strong { color: var(--brand); font-weight: 700; }
+
+.inv-title { width: var(--right-col); padding-top: 4px; }
+.inv-title h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  line-height: 1.1;
+  color: var(--brand);
+}
+.inv-date { font-weight: 600; margin-top: 4px; }
+.inv-no { font-size: 12px; color: var(--grey); }
+
+/* ---------- Office address and customer ---------- */
+.parties {
+  display: grid;
+  grid-template-columns: 1fr var(--right-col);
+  margin-top: 44px;
+}
+.label { font-weight: 700; }
+.client { font-weight: 700; }
+.gap-top { margin-top: 12px; }
+
+/* ---------- Items table ---------- */
+.items { margin-top: 36px; }
+
+.items-head,
+.row {
+  display: grid;
+  grid-template-columns: 1fr 130px 70px 130px;
+  align-items: center;
+}
+
+.items-head {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 500;
+  padding: 14px 13px;
+}
+.items-head span:not(:first-child) { text-align: center; }
+
+.row {
+  position: relative;
+  padding: 14px 0;
+  border-bottom: 1.5px solid #222;
+}
+.row .desc { padding-right: 16px; }
+.item-name { font-weight: 700; }
+.item-desc { font-size: 10px; color: var(--grey); }
+.row input {
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 500;
+  text-align: center;
+  color: inherit;
+}
+.line-total { text-align: center; font-weight: 500; }
+
+.remove {
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: #F3D9D9;
+  color: #8A1C1C;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Note and totals ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 32px;
+  margin-top: 28px;
+  align-items: start;
+}
+.note { font-size: 11px; padding-top: 28px; }
+.note .label { font-size: 11px; }
+.note p + p { color: var(--grey); }
+
+.totals { display: flex; flex-direction: column; gap: 8px; }
+.t-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+  font-weight: 600;
+  color: var(--brand);
+}
+.t-row span:first-child { text-align: right; }
+.t-row span:last-child { min-width: 96px; text-align: right; color: var(--ink); }
+
+.pct {
+  width: 40px;
+  padding: 1px 2px;
+  border: 0;
+  border-bottom: 1px dashed #9AAAB9;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  color: var(--brand);
+}
+
+.total-due {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 8px;
+  padding: 16px 24px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ---------- Thank you and footer ---------- */
+.thanks { margin-top: 44px; color: var(--brand); font-weight: 700; font-size: 15px; }
+
+.foot {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.3fr;
+  gap: 24px;
+  margin: auto 0 0;
+  padding-top: 18px;
+  padding-bottom: 32px;
+  border-top: 1.5px solid var(--brand);
+  font-size: 10.5px;
+}
+.sheet > .thanks + .foot { margin-top: auto; }
+.foot-title { color: var(--brand); font-weight: 700; font-size: 12px; margin-bottom: 6px; }
+.kv { display: grid; grid-template-columns: 70px 12px 1fr; }
+.terms { font-weight: 500; }
+
+/* ---------- Editing hints (screen only) ---------- */
+[contenteditable] { outline: none; border-radius: 3px; min-height: 1em; }
+[contenteditable]:hover,
+[contenteditable]:focus,
+.row input:hover,
+.row input:focus,
+.pct:focus { background: #EEF4FB; }
+[contenteditable]:focus,
+.row input:focus,
+.pct:focus { box-shadow: 0 0 0 2px var(--brand); }
+
+[data-ph]:empty::before { content: attr(data-ph); color: #9AA9B8; }
+
+/* ---------- Print ---------- */
+@page { size: A4; margin: 0; }
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  .no-print, .remove { display: none !important; }
+  .sheet-wrap { overflow: visible; padding: 0; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; }
+  [data-ph]:empty::before { content: ''; }
+  [contenteditable]:hover,
+  [contenteditable]:focus,
+  .row input:hover,
+  .row input:focus,
+  .pct:focus { background: none; box-shadow: none; }
+  .pct { border-bottom: 0; }
+}
+
+/* ---------- Small screens: let the sheet scroll sideways ---------- */
+@media (max-width: 860px) {
+  .sheet { margin: 0; }
+}

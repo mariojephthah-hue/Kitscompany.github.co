@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Invoice | KITS</title>
+  <link rel="icon" href="KITSLogo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="invoice.css">
+</head>
+<body>
+
+  <!-- Staff tools: these buttons are not printed -->
+  <div class="toolbar no-print">
+    <button type="button" id="addRow">Add item</button>
+    <button type="button" id="printBtn" class="primary">Print or save as PDF</button>
+    <span class="hint">Click any text on the invoice to edit it.</span>
+  </div>
+
+  <div class="sheet-wrap">
+    <main class="sheet">
+
+      <!-- Top: business name and invoice title -->
+      <header class="top inset">
+        <div class="biz">
+          <img src="KITSLogo.svg" alt="" width="64" height="64">
+          <p class="biz-name"><span>Kenson Integrated</span><strong>Technical Services.</strong></p>
+        </div>
+        <div class="inv-title">
+          <h1>INVOICE</h1>
+          <p class="inv-date" contenteditable="true" id="invDate"></p>
+          <p class="inv-no">No. <span contenteditable="true" data-ph="KITS-0001"></span></p>
+        </div>
+      </header>
+
+      <!-- Office address and customer -->
+      <section class="parties inset">
+        <div>
+          <p class="label">Office Address</p>
+          <p contenteditable="true" data-ph="Street address"></p>
+          <p contenteditable="true">Rukpokwu, Port Harcourt, Rivers State</p>
+          <p class="gap-top" contenteditable="true" data-ph="Phone number"></p>
+        </div>
+        <div>
+          <p class="label">To :</p>
+          <p class="client" contenteditable="true" data-ph="Customer name"></p>
+          <p contenteditable="true" data-ph="Customer address"></p>
+          <p contenteditable="true" data-ph="Customer phone"></p>
+        </div>
+      </section>
+
+      <!-- Items table -->
+      <section class="items">
+        <div class="items-head">
+          <span>Items Description</span>
+          <span>Unit Price</span>
+          <span>Qnt</span>
+          <span>Total</span>
+        </div>
+        <div class="rows inset" id="rows"></div>
+      </section>
+
+      <!-- Note and totals -->
+      <section class="summary inset">
+        <div class="note">
+          <p class="label">Note:</p>
+          <p contenteditable="true" data-ph="Add a note for this invoice, for example the job done or the generator serviced."></p>
+        </div>
+        <div class="totals">
+          <div class="t-row"><span>SUBTOTAL :</span><span id="subtotal">₦0.00</span></div>
+          <div class="t-row"><span>Tax VAT <input id="vat" class="pct" type="text" inputmode="decimal" value="0" aria-label="VAT percentage">% :</span><span id="vatAmt">₦0.00</span></div>
+          <div class="t-row"><span>DISCOUNT <input id="disc" class="pct" type="text" inputmode="decimal" value="0" aria-label="Discount percentage">% :</span><span id="discAmt">₦0.00</span></div>
+          <div class="total-due"><span>TOTAL DUE :</span><span id="total">₦0.00</span></div>
+        </div>
+      </section>
+
+      <p class="thanks inset">Thank you for your Business</p>
+
+      <!-- Footer -->
+      <footer class="foot inset">
+        <div>
+          <p class="foot-title">Questions?</p>
+          <p class="kv"><span>Email us</span><span>:</span><span contenteditable="true" data-ph="Email address"></span></p>
+          <p class="kv"><span>Call us</span><span>:</span><span contenteditable="true" data-ph="Phone number"></span></p>
+        </div>
+        <div>
+          <p class="foot-title">Payment Info :</p>
+          <p class="kv"><span>Account</span><span>:</span><span contenteditable="true" data-ph="Account number"></span></p>
+          <p class="kv"><span>A/C Name</span><span>:</span><span contenteditable="true" data-ph="Account name"></span></p>
+          <p class="kv"><span>Bank Detail</span><span>:</span><span contenteditable="true" data-ph="Bank name"></span></p>
+        </div>
+        <div>
+          <p class="foot-title">Terms &amp; Conditions/Note:</p>
+          <p class="terms" contenteditable="true" data-ph="Add your terms, for example when payment is due."></p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="invoice.js"></script>
+</body>
+</html>
