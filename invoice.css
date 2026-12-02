@@ -234,9 +234,7 @@ p, h1 { margin: 0; }
   body { background: #fff; }
   .no-print, .remove { display: none !important; }
   .sheet-wrap { overflow: visible; padding: 0; }
-  .sheet { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; padding: 56px 24px 0; }
-  .inset { padding-left: 8px; padding-right: 8px; }
-  .items-head { padding-left: 8px; padding-right: 8px; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; }
   [data-ph]:empty::before { content: ''; }
   [contenteditable]:hover,
   [contenteditable]:focus,
@@ -244,6 +242,9 @@ p, h1 { margin: 0; }
   .row input:focus,
   .pct:focus { background: none; box-shadow: none; }
   .pct { border-bottom: 0; }
+  .phone .sheet { padding: 56px 13px 0; }
+  .phone .inset,
+  .phone .items-head { padding-left: 2px; padding-right: 2px; }
 }
 
 /* ---------- Phones: the sheet fills the screen and reflows ----------

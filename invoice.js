@@ -98,3 +98,12 @@
   addRow();
   addRow();
 })();
+
+// Mark the page as "phone" just before printing, so print CSS can target it
+const phoneScreen = window.matchMedia('(max-width: 640px)');
+window.addEventListener('beforeprint', () => {
+  document.documentElement.classList.toggle('phone', phoneScreen.matches);
+});
+window.addEventListener('afterprint', () => {
+  document.documentElement.classList.remove('phone');
+});
