@@ -234,7 +234,9 @@ p, h1 { margin: 0; }
   body { background: #fff; }
   .no-print, .remove { display: none !important; }
   .sheet-wrap { overflow: visible; padding: 0; }
-  .sheet { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; padding: 56px 24px 0; }
+  .inset { padding-left: 8px; padding-right: 8px; }
+  .items-head { padding-left: 8px; padding-right: 8px; }
   [data-ph]:empty::before { content: ''; }
   [contenteditable]:hover,
   [contenteditable]:focus,
