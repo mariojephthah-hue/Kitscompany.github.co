@@ -50,6 +50,7 @@ p, h1 { margin: 0; }
 /* ---------- The invoice sheet (A4) ---------- */
 .sheet-wrap { overflow-x: auto; padding: 0 16px 40px; }
 
+
 .sheet {
   width: 794px;
   min-height: 1123px;
