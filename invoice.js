@@ -107,3 +107,72 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => {
   document.documentElement.classList.remove('phone');
 });
+
+/* ---------- Amount in words ---------- */
+(function () {
+  var ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+    'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  var TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  var SCALES = ['', 'thousand', 'million', 'billion', 'trillion'];
+
+  function below100(n) {
+    if (n < 20) return ONES[n];
+    var unit = n % 10;
+    return TENS[Math.floor(n / 10)] + (unit ? '-' + ONES[unit] : '');
+  }
+
+  function below1000(n) {
+    var hundreds = Math.floor(n / 100);
+    var rest = n % 100;
+    var text = hundreds ? ONES[hundreds] + ' hundred' : '';
+    if (rest) text += (hundreds ? ' and ' : '') + below100(rest);
+    return text;
+  }
+
+  function integerToWords(n) {
+    if (n === 0) return 'zero';
+    var lastChunk = n % 1000;
+    var parts = [];
+    var scale = 0;
+    while (n > 0) {
+      var chunk = n % 1000;
+      if (chunk) parts.unshift(below1000(chunk) + (SCALES[scale] ? ' ' + SCALES[scale] : ''));
+      n = Math.floor(n / 1000);
+      scale++;
+    }
+    // "one thousand and five" instead of "one thousand, five"
+    if (parts.length > 1 && lastChunk > 0 && lastChunk < 100) {
+      return parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+    }
+    return parts.join(', ');
+  }
+
+  // "sixty-seven thousand" becomes "Sixty-Seven Thousand" (keeps "and" small)
+  function titleCase(text) {
+    return text
+      .replace(/(^|[\s-])([a-z])/g, function (m, before, letter) { return before + letter.toUpperCase(); })
+      .replace(/ And /g, ' and ');
+  }
+
+  function amountInWords(totalText) {
+    var clean = String(totalText).replace(/[^0-9.]/g, '');
+    var parts = clean.split('.');
+    var naira = parseInt(parts[0] || '0', 10);
+    var kobo = parseInt(((parts[1] || '') + '00').slice(0, 2), 10);
+    if (!naira && !kobo) return '';
+    var text = '';
+    if (naira) text = integerToWords(naira) + ' naira';
+    if (kobo) text += (text ? ', ' : '') + integerToWords(kobo) + ' kobo';
+    return titleCase(text + ' only');
+  }
+
+  var totalEl = document.getElementById('total');
+  var wordsEl = document.getElementById('amountWords');
+  if (!totalEl || !wordsEl) return;
+
+  function update() { wordsEl.textContent = amountInWords(totalEl.textContent); }
+
+  // Update whenever the total changes
+  new MutationObserver(update).observe(totalEl, { childList: true, characterData: true, subtree: true });
+  update();
+})();

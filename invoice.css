@@ -195,6 +195,19 @@ p, h1 { margin: 0; }
   font-weight: 700;
 }
 
+/* ---------- Amount in words ---------- */
+.words { margin-top: 24px; }
+.words-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 12px 0;
+  border-top: 1.5px solid #222;
+  border-bottom: 1.5px solid #222;
+}
+.words-label { font-weight: 700; color: var(--brand); }
+.words-text { font-weight: 600; }
+
 /* ---------- Thank you and footer ---------- */
 .thanks { margin-top: 44px; color: var(--brand); font-weight: 700; font-size: 15px; }
 
