@@ -30,7 +30,7 @@ body {
 }
 
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { font-family: 'Sora', sans-serif; }
+h1, h2, h3 { font-family: 'dm sans', sans-serif; }
 
 
 
@@ -127,8 +127,8 @@ img { max-width: 100%; }
 
 /* ---------- Sections ---------- */
 .section { padding: 88px;}
-.section-soft { padding-top: 1px; background-image: linear-gradient(to left, rgba(0, 0, 0, 0), rgba(58, 7, 7, 0.76)),  url('images/generator_9.png'); background-size: cover; background-position: center;}
-.section-dark { background: var(--navy); color: #fff; }
+.section-soft { padding-top: 1px; border-top: 1px solid #c2af9e5d;}
+.section-dark { background: rgb(126, 10, 10); color: #fff; }
 .section-dark .container { max-width: 1000px; }
 
 .stack { display: flex; flex-direction: column; gap: 16px;}
@@ -154,7 +154,7 @@ img { max-width: 100%; }
 /* ---------- Hero (home page) ---------- */
 .hero {
   padding: 200px 0;
-  background: linear-gradient( rgba(0, 0, 0, 0.836), rgba(245, 242, 242, 0.089)), url(images/gen_1.jpg);
+  background: linear-gradient( rgba(44, 1, 1, 0.836), rgba(255, 59, 59, 0.089)), url(images/gen_1.jpg);
   background-size: cover;
   background-position: center;
   min-height: 95vh;
@@ -267,11 +267,11 @@ line-height: 1.7;}
 .card p + p { margin-top: 10px; }
 
 .card-grid {
-  margin: 100px;
+  margin: 50px;
   display: grid;
   gap: 15px;
   grid-template-columns: repeat(3, minmax(min(100%, 280px), 2fr));
-  box-shadow: 0 16px 40px rgba(11, 42, 74, .12);
+  box-shadow: 0 16px 40px rgba(65, 58, 58, 0.199);
   padding: 20px;
   border-radius: 20px;
 }
@@ -286,16 +286,16 @@ line-height: 1.7;}
 }
 
 .icon {
-  width: 52px;
-  height: 52px;
+  width: 20px;
+  height: 20px;
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.icon-blue { background: #E8F1FA; color: var(--blue); }
-.icon-green { background: #E6F5EC; color: var(--green-dark); }
-.icon-lime { background: #F0F7E2; color: #2F5A0A; }
+.icon-blue { background: #e8f1fa00; color: var(--blue); }
+.icon-green { background: #e6f5ec00; color: var(--blue); }
+.icon-lime { background: #f0f7e200; color: var(--blue) }
 
 .service-detail h3 { font-size: 22px; margin: 6px 0 10px; }
 .includes { font-size: 15px; margin-top: 14px; }
@@ -572,7 +572,32 @@ line-height: 1.7;}
   .nav > .btn { padding: 8px 10px; font-size: 12px; }
 }
 
+/* ---------- Scroll reveal ---------- */
+@keyframes reveal {
+  from { opacity: 0; transform: var(--from, translateY(32px)); }
+  to   { opacity: 1; transform: none; }
+}
 
+.js .reveal { opacity: 0; }
+.js .reveal.in-view {
+  opacity: 1;
+  animation: reveal 1s ease backwards;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Other directions: add one of these next to "reveal" */
+.reveal-left  { --from: translateX(-40px); }
+.reveal-right { --from: translateX(40px); }
+.reveal-zoom  { --from: scale(.94); }
+
+/* Cards in a grid appear one after another */
+.card-grid .reveal:nth-child(3n+2) { --delay: .1s; }
+.card-grid .reveal:nth-child(3n+3) { --delay: .2s; }
+
+/* Respect people who turn animations off on their device */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .reveal.in-view { opacity: 1; animation: none; }
+}
 
 
 

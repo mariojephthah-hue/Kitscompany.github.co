@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:ital,wght@0,400;0,500;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -42,7 +43,7 @@
       <div class="container contact-layout">
         <!-- This form does not send anything yet. Connect it to a form service
              or your own server by setting the action attribute. -->
-        <form class="card form-card" action="https://formsubmit.co/kenjamisa@gmail.com" method="POST">
+        <form class="card form-card reveal" action="https://formsubmit.co/mariojephthah@gmail.com" method="POST">
 
   <!-- Settings for the form service. Not shown on the page. -->
   <input type="hidden" name="_subject" value="New service request from the KITS website">
@@ -64,13 +65,16 @@
   <label for="set">Generating set make and rating
     <input id="set" name="set" type="text">
   </label>
+  <label for="location">Location of machine
+    <input id="location" name="location" type="text">
+  </label>
   <label for="problem">What is the problem?
     <textarea id="problem" name="problem" rows="4"></textarea>
   </label>
   <button class="btn" type="submit">Send request</button>
 </form>
 
-        <div class="details">
+        <div class="details reveal">
           <div class="card details-card">
             <div><p class="eyebrow">Phone</p><p><span>+234 803 759 3298</span></p></div>
             <div><p class="eyebrow">Email</p><p><span>kenjamisa@gmail.com</span></p></div>
